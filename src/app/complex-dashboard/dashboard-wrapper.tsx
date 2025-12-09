@@ -1,24 +1,24 @@
-'use client';
-
-import { useSearchParams } from 'next/navigation';
+import { cookies } from 'next/headers';
 
 type Props = {
   notifications: React.ReactNode;
   users: React.ReactNode;
   children: React.ReactNode;
+  searchParams: Record<string, string | string[] | undefined>;
 };
 
-export function DashboardWrapper({ notifications, users, children }: Props) {
-  const searchParams = useSearchParams();
+export async function DashboardWrapper({ notifications, users, children, searchParams }: Props) {
+  const cookieStore = await cookies();
   
-  // Get query parameters
-  const view = searchParams.get('view');
-  const showNotifications = searchParams.get('showNotifications') === 'true';
-  const showUsers = searchParams.get('showUsers') === 'true';
+  // Access query parameters
+  const view = searchParams.view as string;
+  const showNotifications = searchParams.showNotifications === 'true';
+  const showUsers = searchParams.showUsers === 'true';
   
   console.log('🚀 ~ DashboardWrapper ~ view:', view);
   console.log('🚀 ~ DashboardWrapper ~ showNotifications:', showNotifications);
   console.log('🚀 ~ DashboardWrapper ~ showUsers:', showUsers);
+  console.log('🚀 ~ DashboardWrapper ~ cookies:', cookieStore.getAll());
 
   return (
     <div className="space-y-4 p-8">

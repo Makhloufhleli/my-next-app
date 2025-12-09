@@ -1,5 +1,3 @@
-import { DashboardWrapper } from './dashboard-wrapper';
-
 type Props = {
   children: React.ReactNode;
   notifications: React.ReactNode;
@@ -12,9 +10,17 @@ export default function ComplexLayout({
   users,
 }: Props) {
   return (
-    <DashboardWrapper notifications={notifications} users={users}>
+    <div className="space-y-4 p-8">
       {children}
-    </DashboardWrapper>
+      <div className="flex flex-row justify-between gap-4">
+        <div className="p-4 border rounded-lg shadow-lg flex-1">
+          {notifications}
+        </div>
+        <div className="p-4 border rounded-lg shadow-lg flex-1">
+          {users}
+        </div>
+      </div>
+    </div>
   );
 }
 
